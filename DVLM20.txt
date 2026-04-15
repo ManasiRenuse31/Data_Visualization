@@ -1,0 +1,97 @@
+Radar Chart in Power BI
+
+🎯 Aim
+To create a Radar Chart (Spider Chart) in Power BI to compare performance across multiple variables for one or more categories.
+
+📚 Theory
+What is a Radar Chart?
+A Radar Chart (also called Spider Chart or Web Chart) is a graphical method of displaying multivariate data on a 2D chart with three or more quantitative variables represented on axes starting from the same central point.
+Structure:
+         Variable A
+              |
+   Var E -----+------ Var B
+        \     |     /
+         \    |    /
+   Var D --+--+--+-- Var C
+Each axis represents one variable. The plotted shape shows the performance profile of an entity.
+
+When to Use a Radar Chart?
+Use CaseExampleEmployee performanceRating across Skills, Punctuality, Output, Teamwork, CommunicationProduct comparisonComparing Phone A vs Phone B on Speed, Battery, Camera, Price, DisplayStudent evaluationMarks across subjectsSports analyticsPlayer stats across multiple metrics
+
+Advantages vs Disadvantages
+AdvantagesDisadvantagesCompare multiple variables at onceHard to read with too many variables (>8)Spot strengths and weaknesses visuallyOverlapping areas can be confusingGood for performance profilingNot ideal for precise value readingCompact — all metrics in one chartArea can be visually misleading
+
+🛠️ Steps to Create Radar Chart in Power BI
+Step 1 — Prepare Your Data
+Radar charts need data in this format:
+CategoryVariableValueEmployee ACommunication85Employee ATechnical Skills90Employee ATeamwork75Employee APunctuality80Employee ALeadership70Employee BCommunication78Employee BTechnical Skills82Employee BTeamwork88Employee BPunctuality72Employee BLeadership85
+
+💡 Save this as Excel (.xlsx) or CSV to import into Power BI.
+
+
+Step 2 — Import Data into Power BI
+
+Open Power BI Desktop
+Click Home → Get Data → Excel / CSV
+Select your file → Click Load
+Verify data in the Fields pane on the right
+
+
+Step 3 — Add Radar Chart Visual (Custom Visual)
+
+⚠️ Power BI does not have a built-in Radar Chart — you must import it from AppSource.
+
+
+Go to Visualizations pane
+Click the three dots (...) → Get more visuals
+Search: "Radar Chart"
+Select Radar Chart by Microsoft or Nova Silva
+Click Add → it appears in your Visualizations pane
+
+
+Step 4 — Configure the Radar Chart
+After clicking the Radar Chart icon:
+Field WellDrag This FieldCategoryVariable (Communication, Skills, etc.)Y AxisValue (the numeric score)LegendCategory (Employee A, Employee B)
+
+Step 5 — Format the Chart
+Go to Format Visual panel:
+SettingRecommendationData ColorsUse distinct colors per categoryTransparencySet to 30–40% so overlapping areas are visibleGrid LinesKeep enabled for readabilityData LabelsEnable to show exact valuesTitleAdd meaningful title e.g. "Employee Performance Comparison"LegendPosition at Bottom or Right
+
+Step 6 — Add Slicer (Optional but recommended)
+
+Insert a Slicer visual
+Drag Category (Employee name) into it
+Now viewers can filter to see individual profiles
+
+
+📖 How to Interpret a Radar Chart
+         Communication (85)
+               *
+        *             *
+Leadership(70)*   A   *Technical(90)
+        *             *
+               *
+           Teamwork(75)
+               *
+          Punctuality(80)
+Reading the shape:
+Shape ObservationMeaningLarge, balanced polygonStrong, well-rounded performanceIrregular/lopsided shapeUneven performance — some strong, some weak areasSmall polygonOverall low performance across all variablesOne spike outwardExceptional strength in one specific area
+
+📝 Sample Insight / Story
+
+"Employee A shows exceptional Technical Skills (90) and Communication (85), but has a notable gap in Leadership (70). Employee B, in contrast, excels in Teamwork (88) and Leadership (85) but scores lower in Punctuality (72). Together, they are complementary — A suits technical roles while B suits team lead positions."
+
+
+⚠️ Best Practices & Avoiding Misleading Radar Charts
+PracticeWhyKeep variables between 4–8Too few = not useful; too many = unreadableUse same scale for all axesDifferent scales distort the shapeLimit to 3–4 categories maxMore overlapping polygons = visual chaosDon't fill area for too many seriesUse lines only when comparing 3+ entitiesLabel axes clearlyNever leave axis labels blankStart all axes at 0Truncating axes exaggerates differences
+
+✅ Conclusion
+A Radar Chart in Power BI is an effective tool for multi-dimensional performance comparison. By importing the custom visual from AppSource and mapping variables correctly, analysts can instantly identify strengths, weaknesses, and patterns across categories. When designed carefully — consistent scales, limited categories, clear labels — it becomes one of the most intuitive visuals for profiling and benchmarking.
+
+
+💡 Viva Tips:
+
+"Why use Radar over Bar chart?" → Radar shows all variables simultaneously in one shape; bar requires multiple charts
+"What is the ideal number of variables?" → 5 to 7 is optimal
+"Is Radar Chart built into Power BI?" → No, it must be imported from AppSource
+

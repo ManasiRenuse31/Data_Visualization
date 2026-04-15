@@ -1,0 +1,92 @@
+Data Storytelling using Dashboard in Power BI
+
+🎯 Aim
+To build an interactive dashboard in Power BI, derive meaningful insights, narrate a data story, and follow best practices to avoid misleading visualizations.
+
+📚 Theory
+What is Data Storytelling?
+Data storytelling is the practice of combining data, visuals, and narrative to communicate insights clearly to an audience. It bridges the gap between raw numbers and human understanding.
+3 Core Components:
+ComponentRoleDataThe foundation — facts and metricsVisualsCharts/graphs that make patterns visibleNarrativeThe "so what" — context and meaning
+
+What is Power BI?
+Power BI is a Business Intelligence tool by Microsoft used to connect data sources, transform data, and build interactive dashboards and reports.
+Key Components:
+
+Power BI Desktop — build reports locally
+Power BI Service — publish & share online
+Power Query — data cleaning & transformation
+DAX (Data Analysis Expressions) — custom calculations
+
+
+🛠️ Steps to Build a Dashboard in Power BI
+Step 1 — Import Data
+
+Open Power BI Desktop
+Click Home → Get Data
+Choose source: Excel / CSV / SQL / Web
+Click Transform Data to open Power Query for cleaning
+
+Step 2 — Clean & Transform Data (Power Query)
+
+Remove nulls: Home → Remove Rows → Remove Blank Rows
+Change data types (date, number, text)
+Rename columns for clarity
+Click Close & Apply
+
+Step 3 — Create Relationships (if multiple tables)
+
+Go to Model View
+Drag fields to connect related tables (e.g., Sales[ProductID] → Products[ProductID])
+
+Step 4 — Build Visualizations
+Visual TypeBest Used ForLine ChartTrends over timeBar / Column ChartComparing categoriesPie / Donut ChartPart-to-whole (max 5 slices)CardSingle KPI values (Total Sales, etc.)MapGeographical distributionTable / MatrixDetailed data viewSlicerInteractive filters
+Step 5 — Add Slicers & Filters
+
+Insert Slicer visual → drag a field (e.g., Year, Region)
+Users can click to filter the entire dashboard interactively
+
+Step 6 — Design the Dashboard Layout
+
+Arrange visuals logically: KPI cards on top → charts in middle → details at bottom
+Add a title text box
+Use consistent colors (Format → Data Colors)
+Add company logo if needed (Insert → Image)
+
+Step 7 — Publish
+
+Click Publish → Sign in to Power BI Service
+Share link with stakeholders
+
+
+📖 Data Story Structure
+A good dashboard tells a story in 3 acts:
+ACT 1 — CONTEXT      → What are we looking at? (Title, KPIs, time period)
+       ↓
+ACT 2 — CONFLICT     → What problem or trend do we see? (Declining sales? Seasonal dip?)
+       ↓
+ACT 3 — RESOLUTION   → What action should be taken? (Insight + Recommendation)
+Example Story (Sales Dashboard):
+
+"Overall revenue grew 18% in 2023. However, the North region underperformed by 32% compared to target — primarily in Q3. This coincides with a supply chain delay. Recommendation: prioritize restocking in the North before Q4."
+
+
+⚠️ How to Avoid Misleading Visuals
+Misleading PracticeWhy It's WrongCorrect PracticeY-axis not starting at 0Exaggerates small differencesAlways start bar charts at 0Pie chart with too many slicesHard to compare — looks clutteredUse max 5 slices or switch to bar chartCherry-picking date rangesHides unfavorable trendsShow full available time rangeUsing 3D chartsDistorts proportions visuallyAlways use flat 2D chartsInconsistent color for same categoryConfuses the readerUse same color for same variable throughoutDual Y-axis without labelingImplies false correlationClearly label both axesToo many visuals on one pageCognitive overloadMax 6–8 visuals per page
+
+✅ Best Practices for Dashboard Design
+
+One message per visual — each chart answers exactly one question
+Use white space — don't crowd the canvas
+Highlight key numbers — use Card visuals for KPIs
+Consistent color palette — max 3–4 colors
+Label your axes — never leave axis titles blank
+Add a date filter — always let users control the time range
+Mobile layout — use View → Mobile Layout for phone-friendly reports
+
+
+📝 Conclusion
+Power BI enables analysts to transform raw data into compelling visual stories. A well-designed dashboard presents what happened, why it happened, and what to do next — without distorting the truth. By following design best practices and avoiding misleading visuals, dashboards become powerful decision-making tools rather than just decorative charts.
+
+
+💡 Viva Tip: If asked "What makes a visual misleading?" — answer: truncated axes, 3D charts, cherry-picked ranges, and inconsistent colors are the 4 most common mistakes.

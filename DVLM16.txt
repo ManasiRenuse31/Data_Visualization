@@ -1,0 +1,196 @@
+📊 Interactive Dashboard with Drill-down in Power BI
+(Complete Beginner's Guide — Every Click Explained)
+
+🎯 Aim
+To create an interactive dashboard in Power BI with Slicers and Drill-down features that allow users to explore data at multiple levels of detail.
+
+📚 Theory
+What is an Interactive Dashboard?
+A dashboard where users can click, filter, and explore data dynamically — instead of just looking at static charts.
+What is Drill-down?
+Drill-down lets you go from summary → detail by clicking into a chart.
+Example:
+Year (2023)
+    └── Quarter (Q1, Q2, Q3, Q4)
+            └── Month (Jan, Feb, Mar...)
+                    └── Day
+Clicking a bar for "2023" → breaks into Q1/Q2/Q3/Q4 automatically.
+What is a Slicer?
+A visual filter on the dashboard. Clicking a button/dropdown filters ALL other visuals on the page simultaneously.
+
+🛠️ Step-by-Step Instructions
+STEP 1 — Prepare Your Dataset
+Use this sample data — copy into Excel and save as sales_data.xlsx:
+YearQuarterMonthRegionCategoryProductSalesProfitCustomers2022Q1JanuaryNorthElectronicsLaptop8500012000422022Q1JanuarySouthFurnitureChair320005000282022Q2AprilEastElectronicsPhone670009500552022Q2AprilWestClothingShirt180003200382022Q3JulyNorthFurnitureTable450007800312022Q4OctoberSouthElectronicsLaptop9200014000482023Q1JanuaryNorthElectronicsPhone7800011000512023Q2AprilEastClothingShirt220004100332023Q3JulyWestElectronicsLaptop11000018000622023Q4OctoberNorthFurnitureChair380006200292023Q4OctoberSouthElectronicsPhone9500015500582023Q4DecemberEastFurnitureTable41000710035
+
+STEP 2 — Import Data into Power BI
+1. Open Power BI Desktop
+2. Click "Home" tab (top menu)
+3. Click "Get Data"
+4. Select "Excel Workbook"
+5. Browse and select your sales_data.xlsx file
+6. A window appears → tick the checkbox next to your sheet name
+7. Click "Load" (bottom right)
+✅ You will now see all column names in the Fields pane on the RIGHT side of screen.
+
+STEP 3 — Create a Date Hierarchy
+(This is what enables Drill-down)
+1. Look at Fields pane (right side)
+2. You already have: Year, Quarter, Month columns
+3. Power BI will AUTO-DETECT these as a hierarchy
+   OR you can manually set it:
+
+   → Click "Year" column
+   → Hold Ctrl + Click "Quarter"
+   → Hold Ctrl + Click "Month"
+   → Right-click → "Create Hierarchy"
+   → Name it: "Date Hierarchy"
+
+STEP 4 — Build Visual 1: Column Chart with Drill-down
+1. Click blank area on canvas
+2. In Visualizations pane → click "Clustered Column Chart" icon
+   (looks like vertical bars)
+3. A blank chart box appears on canvas
+Now drag fields — here is EXACTLY what goes where:
+📌 X-AXIS  → Drag "Year" from Fields pane
+              (this is your horizontal axis — categories)
+
+📌 Y-AXIS  → Drag "Sales" from Fields pane
+              (this is your vertical axis — numeric values)
+
+📌 LEGEND  → Drag "Region" from Fields pane
+              (this colors bars by North/South/East/West)
+
+📌 TOOLTIP → Drag "Profit" from Fields pane
+              (shows profit when you hover over a bar)
+Your chart now shows Sales per Year, colored by Region.
+
+STEP 5 — Enable Drill-down on the Chart
+Look at TOP-RIGHT corner of your chart (when you hover over it).
+You will see small arrow icons:
+
+  ↓   = Drill Down (go one level deeper)
+  ↑   = Drill Up (go back to previous level)
+  ↕   = Expand all down one level
+  →↓  = Go to next level
+
+STEP-BY-STEP:
+1. Hover over the Column Chart
+2. Click the FORKED ARROW icon (↓↓) to turn ON drill-down mode
+   → Icon turns darker when active
+3. Now click on the bar for "2022"
+   → Chart breaks down into Q1, Q2, Q3, Q4 for 2022
+4. Click "Q1"
+   → Chart breaks into January, February, March
+5. Click the UP ARROW (↑) to go back to Year view
+
+💡 For drill-down to work, you need multiple fields on X-Axis in order:
+
+X-AXIS should have (in this order, top to bottom):
+  1. Year      ← highest level
+  2. Quarter   ← middle level
+  3. Month     ← lowest level
+
+Drag all three into X-Axis field well, one by one.
+
+STEP 6 — Build Visual 2: Pie Chart
+1. Click blank area on canvas
+2. Visualizations pane → click "Pie Chart" icon (circle)
+3. Drag fields:
+Field WellWhat to DragWhyLegendCategoryEach slice = one category (Electronics, Furniture, Clothing)ValuesSalesSize of each slice = sales amountTooltipProfitShows profit on hover
+
+STEP 7 — Build Visual 3: Table Visual
+1. Click blank area on canvas
+2. Visualizations pane → click "Table" icon (grid)
+3. Drag these fields into "Columns" field well:
+Field WellWhat to DragColumnsRegionColumnsProductColumnsSalesColumnsProfitColumnsCustomers
+
+This gives a detailed breakdown table at the bottom of dashboard.
+
+
+STEP 8 — Build Visual 4: KPI Cards
+(The big numbers at the top of dashboard)
+For TOTAL SALES card:
+1. Click blank canvas area
+2. Visualizations → click "Card" icon (rectangle with number)
+3. Drag "Sales" into the "Fields" well
+4. Power BI auto-shows Sum of Sales as a big number
+
+Repeat same steps for:
+→ Card 2: Drag "Profit"    → shows Total Profit
+→ Card 3: Drag "Customers" → shows Total Customers
+
+STEP 9 — Add Slicer 1: Region Filter
+1. Click blank canvas area
+2. Visualizations → click "Slicer" icon (funnel shape)
+3. Drag "Region" into the "Field" well
+4. You see: North / South / East / West as buttons
+
+FORMAT IT:
+→ Click the slicer
+→ Format Visual panel → Slicer Settings
+→ Style → change to "Tile" (shows as clickable buttons)
+→ Selection → turn ON "Multi-select" (so user can pick multiple regions)
+Now clicking "North" filters ALL visuals on the page to show only North data!
+
+STEP 10 — Add Slicer 2: Year Filter
+1. Click blank canvas area
+2. Visualizations → Slicer
+3. Drag "Year" into "Field" well
+4. Format → Slicer Settings → Style → "Dropdown"
+   (saves space — shows as a dropdown menu)
+
+STEP 11 — Add Slicer 3: Category Filter
+1. Visualizations → Slicer
+2. Drag "Category" into Field well
+3. Format → Style → "List"
+   (shows Electronics / Furniture / Clothing as a list with checkboxes)
+
+STEP 12 — Arrange Your Dashboard Layout
+Place everything like this:
+┌─────────────────────────────────────────────────────┐
+│         INTERACTIVE SALES DASHBOARD 2022-2023        │
+├──────────┬──────────┬──────────┬────────────────────┤
+│ 💰 TOTAL │ 📈 TOTAL │ 👥 TOTAL │  SLICERS:          │
+│  SALES   │  PROFIT  │CUSTOMERS │  [Region ▼]        │
+│  ₹7.2L   │  ₹1.1L   │   524    │  [Year ▼]          │
+│  (Card)  │  (Card)  │  (Card)  │  [Category ▼]      │
+├──────────┴──────────┴──────────┤                    │
+│                                │                    │
+│   COLUMN CHART (Drill-down)    │   PIE CHART        │
+│   Sales by Year→Qtr→Month      │   Sales by         │
+│   colored by Region            │   Category         │
+│                                │                    │
+├────────────────────────────────┴────────────────────┤
+│         TABLE: Region | Product | Sales | Profit    │
+└─────────────────────────────────────────────────────┘
+
+STEP 13 — Add Drill-through Page
+(Advanced feature — Right-click to see product details)
+1. Add a NEW PAGE → click "+" at bottom tab bar
+2. Name it "Product Details"
+3. On this new page → Visualizations → Filters pane
+4. Under "Drill-through" section → drag "Product" field
+5. Go back to Page 1
+6. Right-click any bar in the Column Chart
+7. Select "Drill through → Product Details"
+→ You jump to the detail page filtered for that product!
+
+📝 Complete Field Mapping Summary
+VisualX-Axis / LocationY-Axis / ValueLegendTooltipColumn ChartYear → Quarter → MonthSalesRegionProfitPie Chart—Sales (Values)CategoryProfitTable—Sales, Profit, CustomersRegion, Product—Card 1—Sales——Card 2—Profit——Card 3—Customers——Slicer 1—Region (Field)——Slicer 2—Year (Field)——Slicer 3—Category (Field)——
+
+⚠️ Common Beginner Mistakes
+MistakeFixDrill-down not workingMake sure multiple fields are in X-Axis in correct order (Year → Quarter → Month)Slicer not filtering other visualsBoth visuals must be on the same pageNumbers showing as textGo to column → Column Tools → Data Type → Whole NumberCity appearing in wrong locationSet Data Category for location columnsChart looks blankCheck if you dragged to the correct field wellSales showing as "Count" not "Sum"Click the field in well → change from Count → Sum
+
+✅ Conclusion
+An Interactive Dashboard with Drill-down in Power BI transforms static reports into explorable data experiences. Slicers let users filter by Region, Year, and Category while Drill-down lets them go from yearly totals all the way down to monthly details — all with simple clicks. This empowers non-technical stakeholders to self-serve insights without needing a data analyst for every question.
+
+
+💡 Viva Tips:
+
+"What is the difference between Drill-down and Drill-through?"
+→ Drill-down = go deeper within the same visual (Year→Month); Drill-through = jump to a different page with filtered context
+"How many levels can drill-down have?" → As many fields as you add to the X-Axis hierarchy
+"Does slicer affect all visuals?" → Yes, all visuals on the same page by default
+"What is cross-filtering?" → Clicking a segment in Pie Chart automatically filters the Column Chart too — this is automatic in Power BI
+
